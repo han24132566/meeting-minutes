@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetingMind · 智能会议纪要系统</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#2563EB"/>
+          <path d="M7 9h14M7 14h10M7 19h7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="21" cy="18" r="4" fill="#60A5FA"/>
+          <path d="M21 16v2l1 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">MeetingMind</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-page="home" onclick="switchPage('home')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+        <span>主页</span>
+      </a>
+      <a class="nav-item" data-page="upload" onclick="switchPage('upload')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd"/></svg>
+        <span>实时录音</span>
+      </a>
+      <a class="nav-item" data-page="records" onclick="switchPage('records')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+        <span>会议记录</span>
+      </a>
+      <a class="nav-item" data-page="report" onclick="switchPage('report')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z" clip-rule="evenodd"/></svg>
+        <span>纪要报告</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-stats">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-total">12</span>
+          <span class="stat-label">总会议数</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-hours">48h</span>
+          <span class="stat-label">总时长</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+      </button>
+      <div class="topbar-title" id="topbar-title">主页</div>
+      <div class="topbar-actions">
+        <button class="btn-primary" onclick="switchPage('upload')">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+          新建会议
+        </button>
+      </div>
+    </header>
+
+    <!-- Environment Warning Banner -->
+    <div id="env-banner" style="display:none;background:#FEF3C7;border-bottom:1px solid #FCD34D;padding:10px 24px;font-size:13px;color:#92400E;display:flex;align-items:center;gap:12px;">
+      <svg viewBox="0 0 20 20" fill="currentColor" style="width:18px;height:18px;flex-shrink:0;color:#D97706"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+      <span id="env-banner-text">语音识别需要在系统 Chrome 或 Edge 中使用</span>
+      <button onclick="copyUrl()" style="margin-left:auto;background:#D97706;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;font-weight:600;">复制链接</button>
+      <button onclick="document.getElementById('env-banner').style.display='none'" style="background:none;border:none;cursor:pointer;color:#92400E;font-size:16px;padding:0 4px;">✕</button>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="pages-wrapper">
+
+      <!-- ===== HOME PAGE ===== -->
+      <div id="page-home" class="page active">
+        <div class="page-content">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card blue">
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-num">12</div>
+                <div class="stat-card-label">本月会议</div>
+              </div>
+            </div>
+            <div class="stat-card green">
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-num">47</div>
+                <div class="stat-card-label">参会人次</div>
+              </div>
+            </div>
+            <div class="stat-card purple">
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-num">48h</div>
+                <div class="stat-card-label">总录音时长</div>
+              </div>
+            </div>
+            <div class="stat-card orange">
+              <div class="stat-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-num">12</div>
+                <div class="stat-card-label">生成纪要</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Meetings -->
+          <div class="section-header">
+            <h2 class="section-title">最近会议</h2>
+            <a class="section-more" onclick="switchPage('records')">查看全部 →</a>
+          </div>
+          <div class="meetings-list" id="home-meetings-list">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Quick Guide -->
+          <div class="section-header" style="margin-top:32px">
+            <h2 class="section-title">使用流程</h2>
+          </div>
+          <div class="workflow-steps">
+            <div class="workflow-step">
+              <div class="step-num">01</div>
+              <div class="step-icon upload-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              </div>
+              <h3>实时录音</h3>
+              <p>授权麦克风权限，点击开始即可录制会议，支持暂停与继续</p>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+              <div class="step-num">02</div>
+              <div class="step-icon process-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M16.24 7.76a6 6 0 0 1 0 8.49M4.93 4.93a10 10 0 0 0 0 14.14M7.76 7.76a6 6 0 0 0 0 8.49"/></svg>
+              </div>
+              <h3>同步转写</h3>
+              <p>浏览器实时转写语音，自动识别不同音色，区分参会人 1/2/3…</p>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+              <div class="step-num">03</div>
+              <div class="step-icon report-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3>生成纪要</h3>
+              <p>输出结构化 Markdown 报告，含会议主题、参会人员、待办事项</p>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+              <div class="step-num">04</div>
+              <div class="step-icon download-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <h3>下载分享</h3>
+              <p>下载 MP3/WAV 录音及 Markdown/PDF 报告</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REALTIME RECORDING PAGE ===== -->
+      <div id="page-upload" class="page">
+        <div class="page-content rec-layout">
+
+          <!-- Left Column -->
+          <div class="rec-left">
+            <!-- Meeting Info -->
+            <div class="form-card">
+              <div class="form-card-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                会议信息
+              </div>
+              <div class="form-grid" style="padding:16px 20px">
+                <div class="form-group">
+                  <label>会议名称 <span class="required">*</span></label>
+                  <input type="text" id="rec-meeting-name" placeholder="例：Q1产品规划会议" />
+                </div>
+                <div class="form-group">
+                  <label>会议室</label>
+                  <input type="text" id="rec-meeting-room" placeholder="例：A栋301" />
+                </div>
+                <div class="form-group">
+                  <label>会议时间</label>
+                  <input type="datetime-local" id="rec-meeting-time" />
+                </div>
+                <div class="form-group">
+                  <label>会议主题</label>
+                  <input type="text" id="rec-meeting-topic" placeholder="例：产品路线图评审" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Mic Control -->
+            <div class="form-card">
+              <div class="form-card-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                录音控制
+              </div>
+              <div class="mic-control-body">
+                <!-- Waveform -->
+                <div class="waveform-wrap" id="waveform-wrap">
+                  <canvas id="waveform-canvas" height="56"></canvas>
+                  <div class="waveform-idle" id="waveform-idle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/></svg>
+                    <span>点击开始录音</span>
+                  </div>
+                </div>
+                <!-- Timer -->
+                <div class="rec-timer" id="rec-timer">00:00:00</div>
+                <!-- Buttons -->
+                <div class="rec-btns">
+                  <button class="rec-btn start" id="btn-rec-start" onclick="startRecording()">
+                    <span class="rec-btn-dot"></span>
+                    开始录音
+                  </button>
+                  <button class="rec-btn pause" id="btn-rec-pause" onclick="pauseRecording()" style="display:none">
+                    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v4a1 1 0 11-2 0V8z" clip-rule="evenodd"/></svg>
+                    暂停
+                  </button>
+                  <button class="rec-btn stop" id="btn-rec-stop" onclick="stopRecording()" style="display:none">
+                    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>
+                    结束并生成报告
+                  </button>
+                </div>
+                <div class="rec-status" id="rec-status">准备就绪，请授权麦克风权限</div>
+              </div>
+            </div>
+
+            <!-- Speakers Panel -->
+            <div class="form-card">
+              <div class="form-card-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                参会人管理
+                <span class="speaker-count-badge" id="speaker-count-badge">0 人</span>
+              </div>
+              <div class="speakers-manager" id="speakers-manager">
+                <div class="speakers-empty" id="speakers-empty">
+                  <p>开始录音后自动识别参会人</p>
+                </div>
+                <div class="speakers-list" id="speakers-list"></div>
+              </div>
+              <div class="speakers-manager-tip">
+                💡 点击参会人标签可重命名，修改后转写内容同步更新
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Transcript -->
+          <div class="rec-right">
+            <div class="form-card" style="height:100%;display:flex;flex-direction:column">
+              <div class="form-card-header" style="justify-content:space-between">
+                <span style="display:flex;align-items:center;gap:8px">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  实时转写
+                </span>
+                <div class="live-indicator" id="live-indicator" style="display:none">
+                  <span class="live-dot"></span>LIVE
+                </div>
+              </div>
+              <div class="live-transcript-wrap" id="live-transcript-wrap">
+                <div class="live-transcript-empty" id="live-transcript-empty">
+                  <svg viewBox="0 0 48 48" fill="none" style="width:48px;height:48px">
+                    <circle cx="24" cy="24" r="24" fill="#F3F4F6"/>
+                    <path d="M24 14v14M18 20l6-6 6 6" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M14 34h20" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <p>录音开始后，转写内容将实时显示在此处</p>
+                </div>
+                <div class="live-transcript-list" id="live-transcript-list"></div>
+                <!-- Current speaking bubble -->
+                <div class="live-current-bubble" id="live-current-bubble" style="display:none">
+                  <div class="current-speaker-info">
+                    <div class="current-speaker-avatar" id="current-speaker-avatar">?</div>
+                    <span class="current-speaker-name" id="current-speaker-name">识别中…</span>
+                    <span class="current-typing-dots"><span></span><span></span><span></span></span>
+                  </div>
+                  <div class="current-text" id="current-text"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end rec-layout -->
+      </div>
+
+      <!-- ===== RECORDS PAGE ===== -->
+      <div id="page-records" class="page">
+        <div class="page-content">
+          <div class="records-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+              <input type="text" placeholder="搜索会议名称、主题…" id="search-input" oninput="filterRecords()" />
+            </div>
+            <div class="filter-group">
+              <select id="filter-status" onchange="filterRecords()">
+                <option value="">全部状态</option>
+                <option value="completed">已完成</option>
+                <option value="processing">处理中</option>
+                <option value="failed">失败</option>
+              </select>
+              <select id="filter-sort" onchange="filterRecords()">
+                <option value="newest">最新优先</option>
+                <option value="oldest">最早优先</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="records-table-wrap">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>会议名称</th>
+                  <th>会议时间</th>
+                  <th>会议室</th>
+                  <th>参会人数</th>
+                  <th>时长</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="records-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REPORT PAGE ===== -->
+      <div id="page-report" class="page">
+        <div class="page-content">
+
+          <!-- ① 参会人重命名区 -->
+          <div class="rpt-speakers-bar" id="rpt-speakers-bar">
+            <div class="rpt-speakers-bar-label">
+              <svg viewBox="0 0 20 20" fill="currentColor" style="width:15px;height:15px"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+              参会人 <span style="opacity:.6;font-weight:400">（点击可重命名）</span>
+            </div>
+            <div class="rpt-speakers-tags" id="rpt-speakers-tags">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- ② Report Header -->
+          <div class="report-header-card" id="report-header-card">
+            <div class="report-meta-grid">
+              <div class="report-meta-item">
+                <span class="meta-label">📋 会议名称</span>
+                <span class="meta-value" id="rpt-name">2026年Q1产品规划会议</span>
+              </div>
+              <div class="report-meta-item">
+                <span class="meta-label">📍 会议室</span>
+                <span class="meta-value" id="rpt-room">A栋3楼-会议室301</span>
+              </div>
+              <div class="report-meta-item">
+                <span class="meta-label">🕐 会议时间</span>
+                <span class="meta-value" id="rpt-time">2026-03-24  10:00 – 11:30</span>
+              </div>
+              <div class="report-meta-item">
+                <span class="meta-label">🎯 会议主题</span>
+                <span class="meta-value" id="rpt-topic">Q1产品路线图评审与资源分配</span>
+              </div>
+              <div class="report-meta-item full-span">
+                <span class="meta-label">👥 参会人员</span>
+                <div class="attendee-tags" id="rpt-attendees">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+            <div class="report-actions">
+              <button class="btn-icon" onclick="copyReport()" title="复制报告">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
+                复制报告
+              </button>
+              <button class="btn-icon" onclick="downloadMarkdown()" title="下载 Markdown">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                下载 .md
+              </button>
+              <div class="btn-download-group">
+                <button class="btn-primary small" onclick="toggleDownloadMenu(event)">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+                  下载录音
+                  <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </button>
+                <div class="download-menu" id="download-menu" style="display:none">
+                  <a class="download-option" onclick="downloadAudio('mp3')">
+                    <span class="format-badge mp3">MP3</span> 标准格式（推荐）
+                  </a>
+                  <a class="download-option" onclick="downloadAudio('wav')">
+                    <span class="format-badge wav">WAV</span> 无损格式
+                  </a>
+                  <a class="download-option" onclick="downloadAudio('m4a')">
+                    <span class="format-badge m4a">M4A</span> Apple 格式
+                  </a>
+                  <a class="download-option" onclick="downloadAudio('flac')">
+                    <span class="format-badge flac">FLAC</span> 无损压缩
+                  </a>
+                  <a class="download-option" onclick="downloadAudio('ogg')">
+                    <span class="format-badge ogg">OGG</span> 开放格式
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Report Tabs -->
+          <div class="report-tabs">
+            <button class="tab-btn active" onclick="switchTab('summary', this)">📊 会议摘要</button>
+            <button class="tab-btn" onclick="switchTab('transcript', this)">📝 完整转写</button>
+            <button class="tab-btn" onclick="switchTab('speakers', this)">👥 发言统计</button>
+            <button class="tab-btn" onclick="switchTab('actions', this)">✅ 待办事项</button>
+          </div>
+
+          <!-- Tab: Summary -->
+          <div id="tab-summary" class="tab-content active">
+            <div class="markdown-body" id="report-markdown">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tab: Transcript -->
+          <div id="tab-transcript" class="tab-content">
+            <div class="transcript-list" id="transcript-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tab: Speakers -->
+          <div id="tab-speakers" class="tab-content">
+            <div class="speakers-grid" id="speakers-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Tab: Actions -->
+          <div id="tab-actions" class="tab-content">
+            <div class="actions-list" id="actions-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end pages-wrapper -->
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
